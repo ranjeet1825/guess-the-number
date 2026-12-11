@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robo Number Challenge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-stars"></div>
+
+    <header>
+        <h1>⚡ ROBO NUMBER CHALLENGE</h1>
+        <p>Test Your Brain. Beat The Robot!</p>
+    </header>
+
+    <main class="game-container">
+
+        <!-- WELCOME SCREEN -->
+        <section id="welcomeScreen" class="screen active">
+
+            <div class="robot">
+                <div class="antenna"></div>
+                <div class="robot-head">
+                    <div class="eyes">
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <div class="mouth"></div>
+                </div>
+                <div class="robot-body">
+                    <span>ROBO</span>
+                </div>
+                <div class="arms left-arm"></div>
+                <div class="arms right-arm"></div>
+            </div>
+
+            <h2>Welcome, Player!</h2>
+            <p>Enter your name to start your adventure.</p>
+
+            <input
+                type="text"
+                id="playerName"
+                placeholder="Enter your name"
+                maxlength="20"
+                autocomplete="off"
+            >
+
+            <button onclick="startWelcome()">START GAME</button>
+
+        </section>
+
+
+        <!-- DIFFICULTY SCREEN -->
+        <section id="difficultyScreen" class="screen">
+
+            <h2 id="welcomeMessage">Welcome!</h2>
+            <p>Choose Your Difficulty Level</p>
+
+            <div class="difficulty-buttons">
+
+                <button class="easy" onclick="startGame('easy')">
+                    EASY
+                    <small>1 - 20 | 10 Attempts</small>
+                </button>
+
+                <button class="medium" onclick="startGame('medium')">
+                    MEDIUM
+                    <small>1 - 50 | 7 Attempts</small>
+                </button>
+
+                <button class="hard" onclick="startGame('hard')">
+                    HARD
+                    <small>1 - 100 | 5 Attempts</small>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- GAME SCREEN -->
+        <section id="gameScreen" class="screen">
+
+            <h2 id="gameTitle">Let's Play!</h2>
+
+            <div class="game-layout">
+
+                <div class="robot-area">
+
+                    <div class="robot small-robot">
+                        <div class="antenna"></div>
+                        <div class="robot-head">
+                            <div class="eyes">
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <div class="mouth"></div>
+                        </div>
+                        <div class="robot-body">
+                            <span>ROBO</span>
+                        </div>
+                        <div class="arms left-arm"></div>
+                        <div class="arms right-arm"></div>
+                    </div>
+
+                    <div id="robotBoard" class="robot-board">
+                        HELLO! MAKE YOUR GUESS!
+                    </div>
+
+                </div>
+
+                <div class="game-info">
+
+                    <div class="info-box">
+                        <span>PLAYER</span>
+                        <strong id="displayName"></strong>
+                    </div>
+
+                    <div class="info-box">
+                        <span>DIFFICULTY</span>
+                        <strong id="displayLevel"></strong>
+                    </div>
+
+                    <div class="info-box">
+                        <span>NUMBER RANGE</span>
+                        <strong id="displayRange"></strong>
+                    </div>
+
+                    <div class="info-box">
+                        <span>ATTEMPTS</span>
+                        <strong id="attemptCounter"></strong>
+                    </div>
+
+                    <input
+                        type="number"
+                        id="guessInput"
+                        placeholder="Enter your guess"
+                        min="1"
+                    >
+
+                    <button id="guessButton" onclick="checkGuess()">
+                        SUBMIT GUESS
+                    </button>
+
+                    <p id="hintText">Think carefully!</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESULT SCREEN -->
+        <section id="resultScreen" class="screen">
+
+            <div id="celebration" class="celebration"></div>
+
+            <h2 id="resultTitle"></h2>
+
+            <p id="resultMessage"></p>
+
+            <p id="resultDetails"></p>
+
+            <button onclick="showDifficulty()">
+                PLAY AGAIN
+            </button>
+
+            <button class="exit-button" onclick="exitGame()">
+                EXIT GAME
+            </button>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Designed with ❤️ | Robo Number Challenge</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
